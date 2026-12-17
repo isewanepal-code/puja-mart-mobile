@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Puja Mart",
+    "slug": "puja-mart",
+    "scheme": "pujamart",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#FFF8EF",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "np.com.isewa.pujamart",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Puja Mart uses the camera to photograph your samagri list.",
+        "NSPhotoLibraryUsageDescription": "Puja Mart lets you pick a photo of your samagri list."
+      }
+    },
+    "android": {
+      "package": "np.com.isewa.pujamart",
+      "adaptiveIcon": {
+        "backgroundColor": "#9B1C31",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      "expo-image",
+      "expo-web-browser",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#FFF8EF",
+          "dark": { "backgroundColor": "#15110E" }
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Puja Mart lets you pick a photo of your samagri list.",
+          "cameraPermission": "Puja Mart uses the camera to photograph your samagri list."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
