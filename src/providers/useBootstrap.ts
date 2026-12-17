@@ -7,6 +7,7 @@ import {
 } from '@expo-google-fonts/mukta';
 import { useEffect, useState } from 'react';
 
+import { hydrateOnboarding } from '@/features/onboarding';
 import { tokenStore } from '@/lib/api/token-store';
 
 /** Loads fonts and the stored session before the first screen renders. */
@@ -20,7 +21,9 @@ export function useBootstrap(): boolean {
   const [storeReady, setStoreReady] = useState(false);
 
   useEffect(() => {
-    void tokenStore.hydrate().finally(() => setStoreReady(true));
+    void Promise.all([tokenStore.hydrate(), hydrateOnboarding()]).finally(() =>
+      setStoreReady(true),
+    );
   }, []);
 
   // A font failure should not block the app; system fonts take over.
